@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  username      String    @unique
+  email         String    @unique
+  password_hash String
+  role          String
+  rent_a_car_id Int?
+  created_at    DateTime? @default(now())
+  is_active     Boolean?  @default(true)
+  
+  rent_a_car    RentACar? @relation(fields: [rent_a_car_id], references: [id])
+  vehicle_updates VehicleUpdate[]
+
+  @@map("user")
+}
+
+model RentACar {
+  id               Int       @id @default(autoincrement())
+  nome             String
+  contacto_email   String?
+  contacto_telefone String?
+  endereco         String?
+  cidade           String?
+  codigo_postal    String?
+  pais             String?   @default("Portugal")
+  nif              String?
+  website          String?
+  logo_url         String?
+  descricao        String?
+  is_active        Boolean?  @default(true)
+  created_at       DateTime? @default(now())
+  updated_at       DateTime? @default(now()) @updatedAt
+  
+  users           User[]
+  store_locations StoreLocation[]
+
+  @@map("rent_a_car")
+}
+
+model StoreLocation {
+  id                    Int       @id @default(autoincrement())
+  nome                  String
+  rent_a_car_id         Int
+  endereco              String?
+  cidade                String?
+  codigo_postal         String?
+  pais                  String?
+  contacto_telefone     String?
+  contacto_email        String?
+  horario_funcionamento String?
+  is_active             Boolean?
+  created_at            DateTime?
+  updated_at            DateTime?
+  
+  rent_a_car RentACar @relation(fields: [rent_a_car_id], references: [id])
+
+  @@map("store_location")
+}
+
+model Vehicle {
+  id                    Int       @id @default(autoincrement())
+  matricula             String    @unique
+  marca                 String
+  modelo                String?
+  vin                   String?
+  valor                 Decimal?
+  nuipc                 Boolean?
+  nuipc_numero          String?
+  gps_ativo             Boolean?
+  status                String
+  data_submissao        DateTime?
+  data_recuperacao      DateTime?
+  data_desaparecimento  DateTime?
+  loja_aluguer          String?
+  observacoes           String?
+  cliente_nome          String?
+  cliente_contacto      String?
+  cliente_morada        String?
+  cliente_email         String?
+  cliente_observacoes   String?
+  created_at            DateTime?
+  updated_at            DateTime?
+  
+  vehicle_updates VehicleUpdate[]
+
+  @@map("vehicle")
+}
+
+model VehicleUpdate {
+  id               Int       @id @default(autoincrement())
+  vehicle_id       Int
+  data_atualizacao DateTime?
+  descricao        String
+  tipo             String
+  localizacao      String?
+  created_by       Int?
+  
+  vehicle Vehicle @relation(fields: [vehicle_id], references: [id])
+  user    User?   @relation(fields: [created_by], references: [id])
+
+  @@map("vehicle_update")
+}
+
+model ProcessingQueue {
+  id           Int       @id @default(autoincrement())
+  vehicle_id   Int
+  action_type  String
+  status       String    @default("pending")
+  created_at   DateTime? @default(now())
+  processed_at DateTime?
+  error_message String?
+
+  @@map("processing_queue")
+}
+
