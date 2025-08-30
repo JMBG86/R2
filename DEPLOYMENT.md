@@ -11,9 +11,9 @@ npm install
 
 ### 2. Configuração da Base de Dados
 
-A base de dados Neon.tech já está configurada com a connection string:
+A base de dados Neon.tech deve ser configurada com a connection string:
 ```
-postgresql://neondb_owner:npg_gA8vIiNjbUa4@ep-tiny-grass-a2upo41r-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+postgresql://username:password@ep-xxx-xxx.region.aws.neon.tech/neondb?sslmode=require&channel_binding=require
 ```
 
 ### 3. Variáveis de Ambiente na Vercel
@@ -21,8 +21,8 @@ postgresql://neondb_owner:npg_gA8vIiNjbUa4@ep-tiny-grass-a2upo41r-pooler.eu-cent
 No dashboard da Vercel, configurar as seguintes variáveis de ambiente:
 
 #### Produção:
-- `DATABASE_URL`: `postgresql://neondb_owner:npg_gA8vIiNjbUa4@ep-tiny-grass-a2upo41r-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
-- `NEXTAUTH_SECRET`: `rec-sistema-secret-key-2024-neon-tech-integration`
+- `DATABASE_URL`: `postgresql://username:password@ep-xxx-xxx.region.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
+- `NEXTAUTH_SECRET`: `your-nextauth-secret-key`
 - `NEXTAUTH_URL`: `https://seu-dominio.vercel.app` (será fornecido após deployment)
 - `NODE_ENV`: `production`
 
@@ -49,7 +49,7 @@ Após o primeiro deployment, executar as migrações:
 
 ```bash
 # Localmente, apontando para produção
-DATABASE_URL="postgresql://neondb_owner:npg_gA8vIiNjbUa4@ep-tiny-grass-a2upo41r-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require" npx prisma db push
+DATABASE_URL="your_neon_database_url_here" npx prisma db push
 ```
 
 ### 6. Criar Utilizador Administrador
